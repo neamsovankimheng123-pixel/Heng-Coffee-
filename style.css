@@ -1,0 +1,80 @@
+:root { --gold: #d4a373; --dark: #0a0a0a; --white: #ffffff; }
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Kantumruy Pro', sans-serif; }
+
+.screen { display: none; min-height: 100vh; position: relative; }
+.screen.active { display: block; }
+
+/* Login Design */
+.bg-overlay { position:fixed; inset:0; background-size:cover; filter:brightness(0.3); z-index:-1; }
+.login-card { width:400px; margin:100px auto; background:rgba(255,255,255,0.1); backdrop-filter:blur(20px); padding:40px; border-radius:30px; border:1px solid rgba(255,255,255,0.2); text-align:center; color:white; }
+.logo span { color:var(--gold); }
+
+.role-selector { display:flex; position:relative; background:rgba(0,0,0,0.5); border-radius:50px; padding:5px; margin:25px 0; }
+.btn-r { flex:1; padding:12px; border:none; background:none; color:#888; cursor:pointer; z-index:2; font-weight:bold; }
+.btn-r.active { color:white; }
+.slider-btn { position:absolute; top:5px; left:5px; width:50%; height:calc(100% - 10px); background:var(--gold); border-radius:50px; transition:0.3s; }
+
+.inputs input { width:100%; padding:15px; border-radius:50px; border:1px solid rgba(255,255,255,0.2); background:none; color:white; margin-bottom:15px; text-align:center; outline:none; }
+.btn-login { width:100%; padding:15px; border-radius:50px; border:none; background:var(--gold); color:black; font-weight:bold; cursor:pointer; }
+
+/* Menu Design */
+#customerPage { background:#0f0f0f; color:white; }
+.navbar { display:flex; justify-content:space-between; padding:20px 50px; background:#1a1a1a; }
+.shop-wrapper { display:flex; padding:30px; gap:30px; }
+.product-grid { flex:3; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.item-card { background:#1a1a1a; padding:15px; border-radius:20px; text-align:center; border:1px solid #333; transition:0.3s; }
+.item-card:hover { border-color:var(--gold); transform:translateY(-5px); }
+.img-box { height:200px; overflow:hidden; border-radius:15px; margin-bottom:15px; }
+.img-box img { width:100%; height:100%; object-fit:cover; }
+.item-card button { width:100%; padding:10px; background:var(--gold); border:none; border-radius:10px; cursor:pointer; font-weight:bold; margin-top:10px; }
+
+.cart-panel { flex:1; background:#1a1a1a; padding:25px; border-radius:20px; border:1px solid var(--gold); height:fit-content; }
+.cart-list { margin:20px 0; max-height:300px; overflow-y:auto; }
+.cart-item { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #333; }
+.total-row { display:flex; justify-content:space-between; font-size:1.5rem; color:var(--gold); margin:20px 0; }
+.btn-checkout { width:100%; padding:15px; background:var(--gold); border:none; border-radius:50px; font-weight:bold; cursor:pointer; }
+
+/* វិក្កយបត្រ (Invoice Styling) */
+.invoice-overlay { position:fixed; inset:0; background-size:cover; filter:blur(10px) brightness(0.3); z-index:-1; }
+.invoice-container { width:500px; margin:50px auto; background:rgba(255,255,255,0.95); padding:40px; border-radius:20px; color:#333; box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+.invoice-header { text-align:center; margin-bottom:30px; }
+.invoice-header h1 { letter-spacing:5px; color:#1a1a1a; }
+.info-row { display:flex; justify-content:space-between; font-weight:bold; margin-bottom:10px; }
+.items-list { margin:20px 0; }
+.inv-line { display:flex; justify-content:space-between; padding:8px 0; }
+.final-total { display:flex; justify-content:space-between; font-size:1.8rem; font-weight:bold; color:#d35400; margin-top:20px; }
+.invoice-footer { text-align:center; margin-top:30px; }
+.btn-print { background:#27ae60; color:white; padding:10px 20px; border:none; border-radius:10px; cursor:pointer; margin:5px; }
+.btn-close { background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:10px; cursor:pointer; margin:5px; }
+
+
+/* កែប្រែ ឬបន្ថែមត្រង់ចំណុចនេះ */
+.img-box {
+    width: 100%;
+    height: 220px;       /* កំណត់កម្ពស់ដែលអ្នកចង់បានឱ្យថេរ */
+    overflow: hidden;    /* កាត់រូបភាពផ្នែកណាដែលលើសចេញ */
+    border-radius: 15px; /* ធ្វើឱ្យជ្រុងរូបភាពមានរាងមូលស្អាត */
+    background-color: #1a1a1a; /* ពណ៌ផ្ទៃក្រោយការពារករណីរូបភាព Load មិនចេញ */
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* នេះជាបច្ចេកទេសសំខាន់បំផុត ដើម្បីឱ្យរូបភាពមិនទាញ ឬស្វិត */
+    object-position: center; /* ឱ្យរូបភាពបង្ហាញចំកណ្តាលជានិច្ច */
+    transition: transform 0.5s ease; /* បន្ថែមចលនាពេលដាក់ Mouse ពីលើ */
+}
+
+/* បន្ថែម Effect ពេលដាក់ Mouse ពីលើរូបភាពឱ្យមើលទៅ Professional */
+.item-card:hover .img-box img {
+    transform: scale(1.1); /* រូបភាពនឹងរីកធំបន្តិចមើលទៅឡូយ */
+}
+
+.item-card h3 {
+    height: 50px;       /* កំណត់កម្ពស់អក្សរឱ្យថេរ */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    font-size: 1.1rem;
+}

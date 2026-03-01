@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <title>HENG COFFEE | Professional System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="loginPage" class="screen active">
+        <div class="bg-overlay" style="background-image: url('images/A3_Coffee.jpg');"></div>
+        <div class="login-card">
+            <h1 class="logo">HENG <span>COFFEE</span></h1>
+            <div class="role-selector">
+                <div id="slider" class="slider-btn"></div>
+                <button type="button" class="btn-r active" onclick="setRole('customer')">អតិថិជន</button>
+                <button type="button" class="btn-r" onclick="setRole('staff')">បុគ្គលិក</button>
+            </div>
+            <div class="inputs">
+                <input type="text" id="username" placeholder="ឈ្មោះអ្នកប្រើប្រាស់" required>
+                <input type="password" placeholder="លេខសម្ងាត់" required>
+                <button class="btn-login" onclick="handleLogin()">ចូលទៅកាន់ពិភពកាហ្វេ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customerPage" class="screen">
+        <nav class="navbar">
+            <h2 class="logo-sm">LUXE <span>COFFEE</span></h2>
+            <div class="user-profile">
+                <span id="welcomeText"></span>
+                <button class="btn-logout" onclick="location.reload()">ចាកចេញ</button>
+            </div>
+        </nav>
+
+        <div class="shop-wrapper">
+            <div class="product-grid">
+                <div class="item-card">
+                    <div class="img-box"><img src="images/Ice_I1.jpg"></div>
+                    <h3>Premium Latte</h3>
+                    <p class="price">$3.50</p>
+                    <button onclick="addToCart('Premium Latte', 3.50)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+                <div class="item-card">
+                    <div class="img-box"><img src="images/Macha_C1.jpg"></div>
+                    <h3>Matcha Green</h3>
+                    <p class="price">$4.00</p>
+                    <button onclick="addToCart('Matcha Green', 4.00)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+                <div class="item-card">
+                    <div class="img-box"><img src="images/A2_Coffee.jpg"></div>
+                    <h3>Americano</h3>
+                    <p class="price">$2.50</p>
+                    <button onclick="addToCart('Americano', 2.50)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+                <div class="item-card">
+                    <div class="img-box"><img src="images/A4_Coffee.jpg"></div>
+                    <h3>Cappuccino</h3>
+                    <p class="price">$3.75</p>
+                    <button onclick="addToCart('Cappuccino', 3.75)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+                <div class="item-card">
+                    <div class="img-box"><img src="images/Ice_I2.jpg"></div>
+                    <h3>Ice Caramel</h3>
+                    <p class="price">$4.25</p>
+                    <button onclick="addToCart('Ice Caramel', 4.25)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+                <div class="item-card">
+                    <div class="img-box"><img src="images/Macha_C2.jpg"></div>
+                    <h3>Hot Matcha</h3>
+                    <p class="price">$3.50</p>
+                    <button onclick="addToCart('Hot Matcha', 3.50)">បន្ថែមទៅកញ្ចប់</button>
+                </div>
+            </div>
+
+            <div class="cart-panel">
+                <h3>ការកម្មង់របស់អ្នក</h3>
+                <div id="cartItems" class="cart-list"></div>
+                <div class="cart-footer">
+                    <div class="total-row">
+                        <span>សរុប៖</span>
+                        <span id="totalNum">$0.00</span>
+                    </div>
+                    <button class="btn-checkout" onclick="showInvoice()">បញ្ចេញវិក្កយបត្រ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="invoicePage" class="screen">
+        <div class="invoice-overlay" style="background-image: url('images/A1_Coffee.jpg');"></div>
+        <div class="invoice-container">
+            <div class="invoice-header">
+                <h1>LUXE COFFEE</h1>
+                <p>វិក្កយបត្រផ្លូវការ</p>
+            </div>
+            <div class="invoice-body">
+                <div class="info-row">
+                    <span id="invName"></span>
+                    <span id="invDate"></span>
+                </div>
+                <hr>
+                <div id="invItemsList" class="items-list"></div>
+                <hr>
+                <div class="final-total">
+                    <span>ទឹកប្រាក់សរុប (Total):</span>
+                    <span id="invTotal"></span>
+                </div>
+            </div>
+            <div class="invoice-footer">
+                <p>សូមអរគុណ! សូមរីករាយជាមួយកាហ្វេរបស់អ្នក</p>
+                <button class="btn-print" onclick="window.print()">បោះពុម្ពវិក្កយបត្រ</button>
+                <button class="btn-close" onclick="location.reload()">ត្រឡប់ក្រោយ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRole = 'customer';
+        let cart = [];
+
+        function setRole(role) {
+            currentRole = role;
+            const slider = document.getElementById('slider');
+            const btns = document.querySelectorAll('.btn-r');
+            slider.style.left = (role === 'customer') ? '5px' : 'calc(50% - 2px)';
+            btns.forEach(b => b.classList.toggle('active', b.innerText.includes(role === 'customer' ? 'អតិថិជន' : 'បុគ្គលិក')));
+        }
+
+        function handleLogin() {
+            const user = document.getElementById('username').value;
+            if(!user) return alert("សូមបញ្ចូលឈ្មោះ!");
+            document.getElementById('loginPage').classList.remove('active');
+            document.getElementById('customerPage').classList.add('active');
+            document.getElementById('welcomeText').innerText = "Logged as: " + user;
+        }
+
+        function addToCart(name, price) {
+            cart.push({name, price});
+            updateUI();
+        }
+
+        function updateUI() {
+            const list = document.getElementById('cartItems');
+            list.innerHTML = cart.map(i => `<div class='cart-item'><span>${i.name}</span><span>$${i.price.toFixed(2)}</span></div>`).join('');
+            let total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('totalNum').innerText = "$" + total.toFixed(2);
+        }
+
+        function showInvoice() {
+            if(cart.length === 0) return alert("កញ្ចប់ទទេរ!");
+            document.getElementById('customerPage').classList.remove('active');
+            document.getElementById('invoicePage').classList.add('active');
+            
+            document.getElementById('invName').innerText = "អតិថិជន: " + document.getElementById('username').value;
+            document.getElementById('invDate').innerText = "ថ្ងៃទី: " + new Date().toLocaleDateString();
+            document.getElementById('invItemsList').innerHTML = cart.map(i => `<div class='inv-line'><span>${i.name}</span><span>$${i.price.toFixed(2)}</span></div>`).join('');
+            let total = cart.reduce((s, i) => s + i.price, 0);
+            document.getElementById('invTotal').innerText = "$" + total.toFixed(2);
+        }
+    </script>
+</body>
+</html>
